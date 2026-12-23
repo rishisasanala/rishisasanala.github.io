@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src https://*.yellowsea-1b2af215.centralindia.azurecontainerapps.io; base-uri 'none'; form-action 'none'">
+<title>Send a robot arm to any of four stations</title>
+<meta name="description" content="Tell a simulated robot arm where to move the block, in your own words. Built by Rishik Uttej Sasanala.">
+<meta name="theme-color" content="#2a2d37">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Send a robot arm to any of four stations">
+<meta property="og:description" content="Tell a simulated robot arm where to move the block, in your own words. Built by Rishik Uttej Sasanala.">
+<meta property="og:url" content="https://rishisasanala.github.io/stations/">
+<meta property="og:image" content="https://rishisasanala.github.io/assets/stations-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="628">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://rishisasanala.github.io/stations/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/b612-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/start.css">
+<script src="../assets/start.js" defer></script>
+</head>
+<body>
+<main class="start" data-demo="https://abcd.yellowsea-1b2af215.centralindia.azurecontainerapps.io/" data-seconds="25">
+  <div class="scene">
+    <video autoplay muted loop playsinline poster="../assets/stations.jpg" src="../assets/stations.mp4" aria-label="A simulated robot arm picks up a red block at station A and carries it to station C."></video>
+  </div>
+
+  <div class="intro">
+    <h1>Waking the <span class="keep">four-station</span> robot</h1>
+    <p>It sleeps when nobody is using it. In about 25 seconds the demo opens by itself.</p>
+  </div>
+
+  <div class="bench">
+    <div class="track" role="progressbar" aria-label="Starting the demo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <span class="pad pad-start">A</span>
+      <span class="pad pad-goal goal-purple">C</span>
+      <span class="block"></span>
+    </div>
+    <p class="status" role="status">Starting the server.</p>
+  </div>
+
+  <div class="try">
+    <h2>Try this when it opens</h2>
+    <ul>
+      <li>Type <q>move the block to station C</q> and press Send.</li>
+      <li>Then ask for something it can't do, such as <q>make me a cup of tea</q>. It refuses and nothing moves.</li>
+    </ul>
+    <p class="links">
+      <a href="https://abcd.yellowsea-1b2af215.centralindia.azurecontainerapps.io/">Open the demo now</a>
+      <a href="https://github.com/SEVT-Logistics-Private-Limited/My-AI-Engineering-Journey/tree/main/projects/pickplace-abcd">See how it was built</a>
+      <a href="https://github.com/rishisasanala">Rishik Uttej Sasanala on GitHub</a>
+    </p>
+  </div>
+</main>
+</body>
+</html>
