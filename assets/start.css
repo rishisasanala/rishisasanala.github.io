@@ -1,0 +1,130 @@
+/* Start pages for the live robot demos. Colours are sampled from the demos' own 3D scene. */
+
+@font-face { font-family: B612; font-weight: 400; font-display: swap; src: url(b612-400.woff2) format("woff2"); }
+@font-face { font-family: B612; font-weight: 700; font-display: swap; src: url(b612-700.woff2) format("woff2"); }
+
+:root {
+  --floor-far: #2a2d37;
+  --floor-near: #34404d;
+  --tray: #465362;
+  --paper: #f3f5f7;
+  --paper-dim: #bcc6d1;
+  --block: #e2474b;
+  --pad-green: #48d47a;
+  --pad-blue: #597df8;
+  --pad-purple: #b068f6;
+  --block-size: 2.25rem;
+  --edge: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  min-height: 100svh;
+  background: linear-gradient(var(--floor-far), var(--floor-near)) fixed;
+  color: var(--paper);
+  font: 1.0625rem/1.55 B612, system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+h1 { font-size: clamp(2rem, 1.1rem + 3.4vw, 3.6rem); line-height: 1.06; letter-spacing: -0.025em; text-wrap: balance; }
+h2 { font-size: 1.0625rem; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--pad-green); outline-offset: 4px; border-radius: 2px; }
+
+/* ---- start page ---- */
+
+.start {
+  display: grid;
+  min-height: 100svh;
+  grid-template-columns: minmax(20rem, 5fr) 7fr;
+  grid-template-rows: 1fr auto auto;
+  grid-template-areas: "intro scene" "try scene" "bench bench";
+  column-gap: clamp(1.5rem, 4vw, 4rem);
+  padding: 0 var(--edge);
+}
+
+.intro { grid-area: intro; align-self: end; padding-top: 1.5rem; }
+.intro p { margin-top: 1rem; max-width: 34ch; color: var(--paper-dim); }
+
+/* The arm hangs in from the top edge of the screen, as it does in the demo. */
+.scene { grid-area: scene; align-self: start; margin-right: calc(-0.5 * var(--edge)); }
+.scene video, .scene img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  /* the clip's floor melts into the page floor */
+  -webkit-mask: linear-gradient(90deg, #0000, #000 18% 82%, #0000), linear-gradient(#000 78%, #0000);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, #0000, #000 18% 82%, #0000) intersect, linear-gradient(#000 78%, #0000);
+}
+
+.try { grid-area: try; margin-top: clamp(1rem, 4vh, 2rem); }
+.try ul { margin-top: 0.5rem; padding: 0; list-style: none; }
+.try li { max-width: 42ch; padding: 0.5rem 0; }
+.try q { display: inline-block; quotes: none; color: #fff; background: var(--tray); padding: 0 0.45em; border-radius: 4px; }
+.keep { white-space: nowrap; }
+.links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 1rem; }
+
+/* The wait, shown the robot's way: its red block travels the bench to the goal pad. */
+.bench {
+  grid-area: bench;
+  margin: clamp(1rem, 4vh, 3rem) calc(-1 * var(--edge)) 0;
+  padding: 1.25rem var(--edge);
+  background: var(--tray);
+}
+.track { position: relative; height: calc(var(--block-size) + 0.9rem); }
+.pad {
+  position: absolute; top: 0;
+  display: grid; place-items: center;
+  width: calc(var(--block-size) + 0.9rem); aspect-ratio: 1;
+  background: var(--pad); color: #10151c;
+  font-weight: 700; border-radius: 3px;
+}
+.pad-start { left: 0; }
+.pad-goal { right: 0; }
+.block {
+  position: absolute; top: 0.45rem; left: 0.45rem;
+  width: var(--block-size); aspect-ratio: 1;
+  background: var(--block); border-radius: 3px;
+  transform: translateX(var(--x, 0px));
+  box-shadow: 0 6px 10px -4px #0009;
+}
+.status { margin-top: 0.75rem; min-height: 1.55em; }
+.status button {
+  font: inherit; font-weight: 700; color: #10151c; background: var(--paper);
+  border: 0; border-radius: 4px; padding: 0.35rem 0.9rem; margin-left: 0.75rem; cursor: pointer;
+}
+
+@media (max-width: 52rem) {
+  :root { --block-size: 1.75rem; }
+  .start {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas: "scene" "intro" "bench" "try";
+    padding-bottom: 1.5rem;
+  }
+  .scene { margin: 0 calc(-1 * var(--edge)); }
+  .scene video, .scene img { max-height: 42svh; }
+  .intro { align-self: start; padding-top: 0; }
+  .intro p { margin-top: 0.75rem; }
+  .bench { margin-top: 1.25rem; }
+  .try { margin-top: 1.25rem; }
+}
+
+/* ---- list of demos ---- */
+
+.demos { max-width: 72rem; margin: 0 auto; padding: clamp(1.25rem, 5vw, 4rem); }
+.demos > p { margin-top: 1rem; max-width: 52ch; color: var(--paper-dim); }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 2.5rem; margin-top: 2.5rem; }
+.pair a { font-size: 1.375rem; font-weight: 700; line-height: 1.3; }
+.pair a img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 0.9rem; border-radius: 3px; }
+.pair p { margin-top: 0.35rem; color: var(--paper-dim); max-width: 44ch; }
+.demos .links { margin-top: 3rem; }
+
+/* pad colours, matched to each demo */
+.pad-start { --pad: var(--pad-green); }
+.goal-blue { --pad: var(--pad-blue); }
+.goal-purple { --pad: var(--pad-purple); }
